@@ -1,0 +1,48 @@
+{
+  "name": "enterprise-sales-dashboard",
+  "version": "1.0.0",
+  "description": "Enterprise Sales & Analytics BI - React Dashboard",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.16.0",
+    "axios": "^1.5.0",
+    "recharts": "^2.10.2",
+    "@mui/material": "^5.14.5",
+    "@mui/icons-material": "^5.14.5",
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "redux": "^4.2.1",
+    "react-redux": "^8.1.3",
+    "redux-thunk": "^2.4.2",
+    "@reduxjs/toolkit": "^1.9.5",
+    "date-fns": "^2.30.0",
+    "lodash": "^4.17.21",
+    "chart.js": "^4.4.0",
+    "react-chartjs-2": "^5.2.0",
+    "react-data-table-component": "^7.0.0",
+    "react-hook-form": "^7.47.0",
+    "yup": "^1.2.0",
+    "@hookform/resolvers": "^3.3.1",
+    "react-hot-toast": "^2.4.1",
+    "classnames": "^2.3.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.3",
+    "vite": "^4.5.0",
+    "@types/react": "^18.2.21",
+    "@types/react-dom": "^18.2.7",
+    "eslint": "^8.50.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .js,.jsx",
+    "format": "prettier --write src/"
+  }
+}

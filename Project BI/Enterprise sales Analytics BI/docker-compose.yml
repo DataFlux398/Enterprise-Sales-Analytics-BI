@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: sales_db
+    environment:
+      POSTGRES_USER: salesuser
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: sales_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U salesuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Flask Backend
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: sales_backend
+    environment:
+      DATABASE_URL: postgresql://salesuser:password123@postgres:5432/sales_db
+      FLASK_ENV: production
+      FLASK_DEBUG: False
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./Backend:/app
+    command: gunicorn -w 4 -b 0.0.0.0:5000 app:app
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: sales_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api/v1
+    volumes:
+      - ./Frontend:/app
+    depends_on:
+      - backend
+
+  # Streamlit Dashboard
+  streamlit:
+    build:
+      context: ./Streamlit
+      dockerfile: Dockerfile
+    container_name: sales_streamlit
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./Streamlit:/app
+    depends_on:
+      - backend
+    command: streamlit run dashboard.py --server.port=8501 --server.address=0.0.0.0
+
+  # Redis Cache (Optional)
+  redis:
+    image: redis:7-alpine
+    container_name: sales_cache
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  default:
+    name: sales_network
